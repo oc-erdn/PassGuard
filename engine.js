@@ -7,7 +7,7 @@ export function randomIndex(max, cryptoSource=globalThis.crypto) {
 }
 export function generatePassword(length, selected, cryptoSource=globalThis.crypto){
   const sets=selected.map(key=>groups[key]);
-  if(!Number.isInteger(length)||length<15||length>64||!sets.length||sets.some(s=>!s)) throw new Error('Select at least one character group.');
+  if(!Number.isInteger(length)||length<8||length>64||!sets.length||sets.some(s=>!s)) throw new Error('Select at least one character group.');
   const pool=sets.join(''); let password;
   do {password=Array.from({length},()=>pool[randomIndex(pool.length,cryptoSource)]).join('');} while(!sets.every(s=>[...password].some(c=>s.includes(c))));
   return password;
