@@ -1,0 +1,1 @@
+{"name":"passguard","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","test":"node --test"},"dependencies":{"zxcvbn":"4.4.2"},"devDependencies":{"vite":"^6.4.1"}}

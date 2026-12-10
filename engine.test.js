@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {generatePassword,observations} from './engine.js';
+test('generator meets selected groups and length',()=>{for(let i=0;i<30;i++){const p=generatePassword(20,['lower','upper','digits','symbols']);assert.equal(p.length,20);assert.match(p,/[a-z]/);assert.match(p,/[A-Z]/);assert.match(p,/\d/);assert.match(p,/[^a-zA-Z0-9]/);}});test('rejects empty groups',()=>assert.throws(()=>generatePassword(20,[])));test('detects repetition',()=>assert.equal(observations('aaa').at(-1)[1],false));
